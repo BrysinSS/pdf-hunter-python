@@ -1,178 +1,62 @@
-\# PDF-Hunter (Python)
+# PDF-Hunter (Python)
 
+PDF-Hunter is a deterministic Python tool for locating open-access PDF versions
+of scientific publications based on structured metadata.
 
+The tool queries multiple official open-access sources and selects the best
+available PDF using explicit priority rules.
 
-PDF-Hunter is a Python tool for automatically finding PDF versions of scientific publications based on a list of articles provided in JSON format.  
+---
 
-The system checks multiple open-access sources and selects the best available PDF.
+## Function
+- Input: structured article metadata (JSON)
+- Output: CSV file with resolved PDF links
+- Only official public APIs
+- No scraping
+- No heuristic guessing
 
+---
 
+## Sources
+- arXiv
+- HAL (hal.archives-ouvertes.fr)
+- Semantic Scholar
+- Unpaywall
 
-\## Features
+---
 
-
-
-\- Loads articles from `input/articles.json`
-
-\- Searches for PDFs across multiple repositories:
-
-&nbsp; - arXiv
-
-&nbsp; - HAL (hal.archives-ouvertes.fr)
-
-&nbsp; - Semantic Scholar (S2)
-
-&nbsp; - Unpaywall
-
-\- Merges results by priority to select the best PDF
-
-\- Saves final results as `output/articles\_pdf\_results.csv`
-
-
-
-\## Project Structure
-
-
-
-pdf\_hunter\_python/
-
+## Project Structure
+pdf_hunter_python/
 ├── src/
-
-│ ├── pdf\_hunter.py
-
-│ ├── fetch\_arxiv.py
-
-│ ├── fetch\_hal.py
-
-│ ├── fetch\_s2.py
-
-│ ├── fetch\_unpaywall.py
-
-│ ├── merge\_logic.py
-
-│ ├── utils.py
-
-│ ├── models.py
-
-│ └── config.py (optional)
-
 ├── input/
-
-│ └── articles.json
-
 ├── output/
-
-│ └── articles\_pdf\_results.csv
-
 ├── README.md
-
 └── requirements.txt
 
+---
 
-
-
-
-
-
-\## Requirements
-
-
-
+## Requirements
 Python 3.10+
 
-
-
 Dependencies:
+- requests
+- pandas
 
+---
 
+## Usage
+1. Put articles.json into the input/ directory
+2. Run:
+   python src/pdf_hunter.py
+3. Results are written to:
+   output/articles_pdf_results.csv
 
-requests
+---
 
-pandas
+## Status
+Working prototype.
 
+---
 
-
-
-
-Install with:
-
-
-
-pip install -r requirements.txt
-
-
-
-
-
-\## Input File Format
-
-
-
-`input/articles.json` must contain an array of article entries:
-
-
-
-\[
-
-{
-
-"title": "Article title",
-
-"doi": "10.1234/abcd",
-
-"url": "https://example.com",
-
-"canonical\_doi": "10.1234/abcd"
-
-}
-
-]
-
-
-
-
-
-\## How to Run
-
-
-
-1\. Install dependencies:
-
-
-
-pip install -r requirements.txt
-
-
-
-2\. Place `articles.json` into the `input/` directory.
-
-
-
-3\. Run the parser:
-
-
-
-python src/pdf\_hunter.py
-
-
-
-
-
-4\. Results will be generated in:
-
-
-
-output/articles\_pdf\_results.csv
-
-
-
-
-
-\## Notes
-
-
-
-\- All requests use official public APIs of the respective services.
-
-\- The project can be extended with additional PDF sources if needed.
-
+## Author
+Stanislav Brysin
