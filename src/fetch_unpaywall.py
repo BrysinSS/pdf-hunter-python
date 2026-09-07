@@ -1,18 +1,20 @@
 # src/fetch_unpaywall.py
 
+import os
 import requests
+from urllib.parse import urlencode
 from typing import Optional, List
 
 from models import Article, FetchResult
 
 
-EMAIL = "pdf.hunter.bot@example.com"
 
 
 def build_unpaywall_url(article: Article) -> Optional[str]:
-    if not article.doi:
+    email = os.environ.get("UNPAYWALL_EMAIL", "").strip()
+    if not article.doi or not email:
         return None
-    return f"https://api.unpaywall.org/v2/{article.doi}?email={EMAIL}"
+    return f"https://api.unpaywall.org/v2/{article.doi}?{urlencode({'email': email})}"
 
 
 def fetch_unpaywall_pdf(article: Article) -> FetchResult:
